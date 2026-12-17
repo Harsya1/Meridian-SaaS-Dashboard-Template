@@ -1,0 +1,215 @@
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --mrd-canvas: #f4f6fa;
+  --mrd-sidebar: #f7f9fc;
+  --mrd-surface: #ffffff;
+  --mrd-surface-subtle: #f8fafc;
+  --mrd-surface-inset: #0f172a;
+  --mrd-border: #e2e8f0;
+  --mrd-border-strong: #cbd5e1;
+  --mrd-text: #0f172a;
+  --mrd-text-secondary: #475569;
+  --mrd-text-muted: #64748b;
+  --mrd-accent: #2563eb;
+  --mrd-accent-cta: #1d63ed;
+  --mrd-accent-soft: #eff6ff;
+  --mrd-accent-border: #bfdbfe;
+  --mrd-emerald: #059669;
+  --mrd-emerald-dot: #10b981;
+  --mrd-emerald-soft: #ecfdf5;
+  --mrd-emerald-border: #a7f3d0;
+  --mrd-amber: #d97706;
+  --mrd-amber-soft: #fffbeb;
+  --mrd-amber-border: #fde68a;
+  --mrd-crimson: #dc2626;
+  --mrd-crimson-soft: #fef2f2;
+  --mrd-crimson-border: #fecaca;
+  --mrd-cyan: #0ea5e9;
+  --mrd-shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.dark {
+  --mrd-canvas: #0a0f1a;
+  --mrd-sidebar: #0d1321;
+  --mrd-surface: #111827;
+  --mrd-surface-subtle: #0e1525;
+  --mrd-surface-inset: #0b111e;
+  --mrd-border: #1e293b;
+  --mrd-border-strong: #2b3a55;
+  --mrd-text: #f8fafc;
+  --mrd-text-secondary: #cbd5e1;
+  --mrd-text-muted: #64748b;
+  --mrd-accent: #4b7bf5;
+  --mrd-accent-cta: #5487ff;
+  --mrd-accent-soft: #14223b;
+  --mrd-accent-border: #2c4a82;
+  --mrd-emerald: #34d399;
+  --mrd-emerald-dot: #10b981;
+  --mrd-emerald-soft: #0b2620;
+  --mrd-emerald-border: rgba(16, 185, 129, 0.45);
+  --mrd-amber: #f59e0b;
+  --mrd-amber-soft: #1c1814;
+  --mrd-amber-border: rgba(217, 119, 6, 0.55);
+  --mrd-crimson: #fb7185;
+  --mrd-crimson-soft: #26131c;
+  --mrd-crimson-border: rgba(225, 29, 72, 0.55);
+  --mrd-cyan: #38bdf8;
+  --mrd-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+@layer base {
+  * {
+    border-color: var(--mrd-border);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    font-family: var(--font-sans);
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.mrd-card {
+  background-color: var(--mrd-surface);
+  border: 1px solid var(--mrd-border);
+  box-shadow: var(--mrd-shadow-card);
+  border-radius: 1rem;
+}
+
+.mrd-map-glass {
+  background: rgba(11, 17, 30, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* Pulse ring for active AIS vessel markers */
+@keyframes mrd-beacon-pulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  70% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.mrd-beacon-pulse {
+  animation: mrd-beacon-pulse 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.6);
+}
+
+/* MapLibre attribution compact styling */
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib {
+  font-size: 9px;
+  background: rgba(11, 17, 30, 0.65) !important;
+  color: rgba(203, 213, 225, 0.75) !important;
+  border-radius: 6px;
+  margin: 0 8px 8px 0;
+}
+
+.maplibregl-ctrl-bottom-right .maplibregl-ctrl-attrib a {
+  color: rgba(226, 232, 240, 0.85) !important;
+}
+
+/* Native View Transitions API: Circular Sonar Light <-> Dark reveal */
+html.mrd-theme-switching *,
+html.mrd-theme-switching *::before,
+html.mrd-theme-switching *::after {
+  transition: none !important;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Smooth continuous AIS vessel gliding between ticks */
+.mrd-ais-marker-glide {
+  transition: transform 2.35s linear;
+}
+
+/* StarBorder subtle animated orbital sheen for high-signal alerts & auto-load */
+@keyframes mrd-star-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.mrd-star-orbit {
+  animation: mrd-star-orbit 5.5s linear infinite;
+}
+
+@keyframes mrd-slot-land {
+  0% {
+    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(16, 185, 129, 0);
+  }
+}
+
+.mrd-slot-land-pulse {
+  animation: mrd-slot-land 450ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mrd-beacon-pulse,
+  .mrd-star-orbit,
+  .mrd-slot-land-pulse {
+    animation: none !important;
+  }
+  .mrd-ais-marker-glide {
+    transition: none !important;
+  }
+}
